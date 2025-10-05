@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from .models import Category, Product, VideoTutorial, Order, OrderItem, CustomRequest, PaymentTransaction
 
+
 # -------------------------------
 # Category Serializer
 # -------------------------------
@@ -9,18 +10,15 @@ class CategorySerializer(serializers.ModelSerializer):
         model = Category
         fields = ['id', 'name', 'slug']
 
+
 # -------------------------------
 # Product Serializer
 # -------------------------------
 class ProductSerializer(serializers.ModelSerializer):
     class Meta:
         model = Product
-        fields = ['id', 'name', 'image', 'unsplash_id']
-        extra_kwargs = {
-            'name': {'required': True},
-            'image': {'required': False, 'allow_null': True},
-            'unsplash_id': {'required': False, 'allow_null': True},
-        }
+        fields = ['id', 'name', 'image']
+
 
 # -------------------------------
 # Video Tutorial Serializer
@@ -29,6 +27,7 @@ class VideoTutorialSerializer(serializers.ModelSerializer):
     class Meta:
         model = VideoTutorial
         fields = ['id', 'title', 'description', 'video_url', 'created_at']
+
 
 # -------------------------------
 # Order Item Serializer
@@ -43,6 +42,7 @@ class OrderItemSerializer(serializers.ModelSerializer):
         model = OrderItem
         fields = ['id', 'product', 'product_id', 'quantity', 'unit_price']
 
+
 # -------------------------------
 # Order Serializer
 # -------------------------------
@@ -52,9 +52,9 @@ class OrderSerializer(serializers.ModelSerializer):
     class Meta:
         model = Order
         fields = [
-            'id', 'customer_name', 'customer_email', 'customer_phone', 
-            'delivery_address', 'items', 'total_amount', 'deposit_amount', 
-            'amount_paid', 'status', 'free_delivery', 'estimated_delivery_date', 
+            'id', 'customer_name', 'customer_email', 'customer_phone',
+            'delivery_address', 'items', 'total_amount', 'deposit_amount',
+            'amount_paid', 'status', 'free_delivery', 'estimated_delivery_date',
             'created_at'
         ]
         read_only_fields = ['total_amount', 'deposit_amount', 'amount_paid', 'status', 'created_at']
@@ -70,6 +70,7 @@ class OrderSerializer(serializers.ModelSerializer):
         order.calculate_totals()
         order.save()
         return order
+
 
 # -------------------------------
 # Custom Request Serializer
@@ -90,6 +91,7 @@ class CustomRequestSerializer(serializers.ModelSerializer):
             cr.calculate_deposit()
             cr.save()
         return cr
+
 
 # -------------------------------
 # Payment Transaction Serializer
